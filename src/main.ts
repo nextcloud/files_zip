@@ -25,11 +25,11 @@ const fileAction: IFileAction = {
 		return nodes.filter((node) => (node.permissions & Permission.READ) !== 0).length > 0
 	},
 	async execBatch({ nodes, folder }) {
-		const result = action(folder.dirname, nodes)
+		const result = action(folder.path, nodes)
 		return Promise.all(nodes.map(() => result))
 	},
 	async exec({ nodes, folder }): Promise<boolean | null> {
-		const result = action(folder.dirname, nodes)
+		const result = action(folder.path, nodes)
 		return result
 	},
 }
