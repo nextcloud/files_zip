@@ -1,5 +1,8 @@
 { "translations": {
     "Compress to Zip" : "Comprimeix a un arxiu ZIP",
+    "A Zip archive will be created" : "Es crearà un arxiu ZIP",
+    "The file is larger than the configured limit and it could not be compressed" : "El fitxer supera el límit configurat i no s'ha pogut comprimir",
+    "An error happened when trying to compress the file" : "S'ha produït un error en intentar comprimir el fitxer",
     "Zipper" : "Compressor ZIP",
     "A Zip archive {target} will be created." : "Es crearà un arxiu ZIP {target}.",
     "Your files have been stored as a Zip archive in {path}." : "Els fitxers s'han emmagatzemat en l'arxiu ZIP {path}.",
