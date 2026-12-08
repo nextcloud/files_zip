@@ -28,3 +28,9 @@ path = ["img/files_zip-dark.svg", "img/files_zip.svg", "img/zip-box-outline.svg"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "Michael Irigoyen"
 SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ".github/workflows/*.yml.patch"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Nextcloud GmbH and Nextcloud contributors"
+SPDX-License-Identifier = "MIT"
