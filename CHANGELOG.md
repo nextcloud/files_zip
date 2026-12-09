@@ -4,6 +4,20 @@
 -->
 # Changelog for files_zip
 
+## 3.1.0
+
+### Added
+
+- Add support for Nextcloud 36
+
+### Fixed
+
+- Fix parent folder of target zip file @danxuliu [#543](https://github.com/nextcloud/files_zip/pull/543)
+
+### Changed
+
+- In Nextcloud 33 and 34 toasts are now shown in the bottom left corner, even if toasts from other applications are shown in the top left corner. This is an unfortunate side effect of the compatibility with newer versions.
+
 ## 3.0.1
 
 ### Fixed
