@@ -54,6 +54,6 @@
   },
   "optionalDependencies": {
     "@rollup/rollup-darwin-arm64": "^4.69.3",
-    "@rollup/rollup-linux-x64-gnu": "^4.69.0"
+    "@rollup/rollup-linux-x64-gnu": "^4.69.3"
   }
 }
