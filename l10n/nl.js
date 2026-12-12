@@ -9,7 +9,7 @@ OC.L10N.register(
     "A Zip archive {target} will be created." : "Zip-archief {target} wordt gemaakt.",
     "Your files have been stored as a Zip archive in {path}." : "Je bestanden zijn opgeslagen als een Zip-archief in {path}.",
     "Creating the Zip file {path} failed." : "Het maken van het Zip-bestand {path} is mislukt.",
-    "Zip files in your Nextcloud" : "Zip-bestanden in je Nextcloud",
+    "Zip files in your Nextcloud" : "Bestanden zippen in je Nextcloud",
     "Allow zipping files directly in your Nextcloud!" : "Sta direct comprimeren van bestanden in je Nextcloud toe!",
     "Compress files" : "Bestanden comprimeren",
     "Compress" : "Comprimeren",
@@ -17,7 +17,7 @@ OC.L10N.register(
     "Archive file name" : "Naam van het archiefbestand",
     "_Compress %n file_::_Compress %n files_" : ["%n bestand comprimeren","%n bestanden comprimeren"],
     "Archive" : "Archiveren",
-    "Creating Zip archive started. We will notify you as soon as the archive is available." : "Het maken van Zip-archief is gestart. We laten je weten zodra het archief beschikbaar is.",
+    "Creating Zip archive started. We will notify you as soon as the archive is available." : "Het maken van het zip-archief is gestart. We laten je weten zodra het archief beschikbaar is.",
     "An error happened when trying to compress the file." : "Er is een fout opgetreden bij het comprimeren van het bestand.",
     "Only files up to {maxSize} can be compressed." : "Alleen bestanden tot {maxSize} kunnen worden gecomprimeerd."
 },
