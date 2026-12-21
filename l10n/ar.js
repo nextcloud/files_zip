@@ -2,6 +2,9 @@ OC.L10N.register(
     "files_zip",
     {
     "Compress to Zip" : "الضغط إلى Zip",
+    "A Zip archive will be created" : "سيتم إنشاء أرشيف Zip",
+    "The file is larger than the configured limit and it could not be compressed" : "الملف أكبر من الحد المهيّأ ولم يتمكن من ضغطه",
+    "An error happened when trying to compress the file" : "حدث خطأ أثناء محاولة ضغط الملف",
     "Zipper" : "ضاغط Zipper",
     "A Zip archive {target} will be created." : "أرشيف ZIP ـ {target} سيتم إنشاؤه ",
     "Your files have been stored as a Zip archive in {path}." : "ملفاتك محفوظة في شكل أرشيف Zip في {path}.",
