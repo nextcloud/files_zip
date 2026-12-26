@@ -5,9 +5,12 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+use OCA\Files_External\Service\GlobalStoragesService;
 use OCA\FilesZip\Service\ZipService;
+use OCP\App\IAppManager;
 use OCP\Files\File;
 use OCP\Files\IRootFolder;
+use OCP\Files\NotPermittedException;
 use OCP\IUserManager;
 use OCP\Share\IShare;
 use Test\TestCase;
@@ -144,6 +147,49 @@ class ZipFeatureTest extends TestCase {
 		$i = 0;
 		foreach (self::TEST_FILES as $filename) {
 			self::assertEquals($files[$i++]->getSize(), $zip->filesize($filename));
+		}
+	}
+
+	public function testZipIntoWritableFolderWhenRootIsReadOnly() {
+		$appManager = \OC::$server->get(IAppManager::class);
+		if (!$appManager->isInstalled('files_external')) {
+			$this->markTestSkipped('files_external is not available');
+		}
+		$appManager->enableApp('files_external');
+
+		$base = \OCP\Server::get(\OCP\ITempManager::class)->getTemporaryFolder();
+		mkdir($base . '/ro');
+		mkdir($base . '/rw');
+		mkdir($base . '/rw/sub');
+		file_put_contents($base . '/rw/sub/b.txt', 'content');
+
+		$storages = \OC::$server->get(GlobalStoragesService::class);
+		$rootMount = $storages->addStorage($storages->createStorage('/', 'local', 'null::null', ['datadir' => $base . '/ro'], ['readonly' => true], [self::TEST_USER1]));
+		$rwMount = $storages->addStorage($storages->createStorage('/rw', 'local', 'null::null', ['datadir' => $base . '/rw'], [], [self::TEST_USER1]));
+
+		try {
+			$userFolder = $this->loginAndGetUserFolder(self::TEST_USER1);
+			$this->assertFalse($userFolder->isCreatable());
+			$this->assertTrue($userFolder->get('/rw/sub')->isCreatable());
+			$fileId = $userFolder->get('/rw/sub/b.txt')->getId();
+
+			$this->zipService->zip(self::TEST_USER1, [$fileId], '/rw/sub/b.txt.zip');
+			$node = $userFolder->get('/rw/sub/b.txt.zip');
+			$this->assertEquals('application/zip', $node->getMimetype());
+			$zip = new \OC\Archive\ZIP($base . '/rw/sub/b.txt.zip');
+			$this->assertEquals(['b.txt'], $zip->getFiles());
+
+			try {
+				$this->zipService->zip(self::TEST_USER1, [$fileId], '/b.txt.zip');
+				$this->fail('Creating an archive in the read-only root should fail');
+			} catch (NotPermittedException $e) {
+				$this->assertFalse($userFolder->nodeExists('/b.txt.zip'));
+			}
+		} finally {
+			$storages->removeStorage($rootMount->getId());
+			$storages->removeStorage($rwMount->getId());
+			$appManager->disableApp('files_external');
+			\OCP\Server::get(\OCP\Files\ISetupManager::class)->tearDown();
 		}
 	}
 

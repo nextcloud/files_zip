@@ -133,7 +133,12 @@ class ZipService {
 
 			$files = $this->verifyAndGetFiles($uid, $fileIds, $target);
 
-			$targetNode = $userFolder->newFile($target);
+			$target = Filesystem::normalizePath($target);
+			$parent = $userFolder->get(dirname($target));
+			if (!$parent instanceof Folder) {
+				throw new NotPermittedException('Target parent is not a folder');
+			}
+			$targetNode = $parent->newFile(basename($target));
 			$outStream = $targetNode->fopen('w');
 
 			$countStream = CountWrapper::wrap($outStream, function ($readSize, $writtenSize) use ($targetNode) {
