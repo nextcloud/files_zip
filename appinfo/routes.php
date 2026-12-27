@@ -17,5 +17,10 @@ return [
 			'url' => '/api/v1/zip-path',
 			'verb' => 'POST',
 		],
+		[
+			'name' => 'Archive#extract',
+			'url' => '/api/v1/extract',
+			'verb' => 'POST',
+		],
 	],
 ];

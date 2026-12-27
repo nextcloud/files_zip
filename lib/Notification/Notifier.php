@@ -20,6 +20,10 @@ class Notifier implements INotifier {
 	public const TYPE_SUCCESS = 'zip_success';
 	public const TYPE_FAILURE = 'zip_error';
 
+	public const TYPE_EXTRACT_SCHEDULED = 'extract_scheduled';
+	public const TYPE_EXTRACT_SUCCESS = 'extract_success';
+	public const TYPE_EXTRACT_FAILURE = 'extract_error';
+
 	/** @var IFactory */
 	protected $factory;
 	/** @var IURLGenerator */
@@ -75,6 +79,37 @@ class Notifier implements INotifier {
 						'id' => $notification->getObjectId(),
 						'name' => basename($parameters['target']),
 					]
+				]);
+				break;
+			case self::TYPE_EXTRACT_SCHEDULED:
+				$parameters = $notification->getSubjectParameters();
+				$notification->setRichSubject($l->t('The archive will be extracted to {target}.'), [
+					'target' => [
+						'type' => 'highlight',
+						'id' => $notification->getObjectId(),
+						'name' => $parameters['target-name'],
+					],
+				]);
+				break;
+			case self::TYPE_EXTRACT_SUCCESS:
+				$parameters = $notification->getSubjectParameters();
+				$notification->setRichSubject($l->t('The archive was extracted to {path}.'), [
+					'path' => [
+						'type' => 'file',
+						'id' => $parameters['fileid'],
+						'name' => $parameters['name'],
+						'path' => $parameters['path'],
+					],
+				]);
+				break;
+			case self::TYPE_EXTRACT_FAILURE:
+				$parameters = $notification->getSubjectParameters();
+				$notification->setRichSubject($l->t('Extracting the archive to {path} failed. Some files may be incomplete.'), [
+					'path' => [
+						'type' => 'highlight',
+						'id' => $notification->getObjectId(),
+						'name' => basename($parameters['target']),
+					],
 				]);
 				break;
 			default:
