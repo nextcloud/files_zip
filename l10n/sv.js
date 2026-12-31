@@ -17,7 +17,7 @@ OC.L10N.register(
     "Archive file name" : "Arkivfilens namn",
     "_Compress %n file_::_Compress %n files_" : ["Komprimera %n fil","Komprimera %n filer"],
     "Archive" : "Arkiv",
-    "Creating Zip archive started. We will notify you as soon as the archive is available." : "ZIP-arkivet skapas. Du får en avisering så snart det är tillgängligt.",
+    "Creating Zip archive started. We will notify you as soon as the archive is available." : "ZIP-arkivet håller på att skapas. Du får en avisering så snart det är tillgängligt.",
     "An error happened when trying to compress the file." : "Ett fel uppstod när filen skulle komprimeras.",
     "Only files up to {maxSize} can be compressed." : "Filer som är större än {maxSize} kan inte komprimeras."
 },
