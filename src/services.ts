@@ -12,6 +12,7 @@ import { t } from '@nextcloud/l10n'
 import { generateOcsUrl } from '@nextcloud/router'
 import { spawnDialog } from '@nextcloud/vue/functions/dialog'
 import CompressFilesModal from './CompressFilesModal.vue'
+import ExtractArchiveModal from './ExtractArchiveModal.vue'
 import { logger } from './logger.ts'
 
 const MAX_COMPRESS_SIZE = loadState('files_zip', 'max_compress_size', -1)
@@ -71,5 +72,29 @@ export async function action(dir: string, nodes: INode[]) {
 
 	// compressFiles will show a success or error message as needed, so null is
 	// returned to prevent the file list from showing its own with less context.
+	return null
+}
+
+/**
+ * Queue extraction in a new folder.
+ *
+ * @param dir current directory
+ * @param node selected ZIP file
+ */
+export async function extractAction(dir: string, node: INode) {
+	const name = await spawnDialog(ExtractArchiveModal, { node })
+	if (!name || !node.fileid) {
+		return null
+	}
+	try {
+		await axios.post(generateOcsUrl('apps/files_zip/api/v1/extract'), {
+			fileId: node.fileid,
+			target: dir + '/' + name,
+		})
+		showSuccess(t('files_zip', 'ZIP extraction scheduled.'))
+	} catch (error) {
+		logger.error('Error scheduling ZIP extraction', { error })
+		showError(t('files_zip', 'Could not schedule extraction. Check the folder name and permissions.'))
+	}
 	return null
 }

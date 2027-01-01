@@ -45,6 +45,34 @@ class ZipFeatureTest extends TestCase {
 		}
 	}
 
+	public function testExtractZipIntoNewFolder(): void {
+		$folder = $this->loginAndGetUserFolder(self::TEST_USER1);
+		$temp = \OCP\Server::get(\OCP\ITempManager::class)->getTemporaryFile('.zip');
+		$zip = new ZipArchive();
+		self::assertTrue($zip->open($temp, ZipArchive::CREATE | ZipArchive::OVERWRITE));
+		$zip->addEmptyDir('empty');
+		$zip->addFromString('nested/first.txt', 'first');
+		$zip->addFromString('nested/second.txt', 'second');
+		$zip->addFromString('zero.txt', '');
+		self::assertTrue($zip->close());
+
+		$archive = $folder->newFile('example.zip', file_get_contents($temp));
+		$destination = null;
+		try {
+			$service = \OCP\Server::get(\OCA\FilesZip\Service\ArchiveExtractionService::class);
+			$destination = $service->extract(self::TEST_USER1, $archive->getId(), '/example');
+			self::assertInstanceOf(\OCP\Files\Folder::class, $folder->get('example/empty'));
+			self::assertSame('first', $destination->get('nested/first.txt')->getContent());
+			self::assertSame('second', $destination->get('nested/second.txt')->getContent());
+			self::assertSame('', $destination->get('zero.txt')->getContent());
+			$this->expectException(\OCA\FilesZip\Exceptions\TargetAlreadyExists::class);
+			$service->extract(self::TEST_USER1, $archive->getId(), '/example');
+		} finally {
+			$destination?->delete();
+			$archive->delete();
+		}
+	}
+
 	public function testZipJob() {
 		$this->loginAndGetUserFolder(self::TEST_USER1)
 			->delete('/pendingzipfile.zip');
